@@ -1,0 +1,36 @@
+# Course materials (graded feedback, assignment text) - kept local only
+course/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Large raw experiment output (summaries in results/*.csv are committed)
+results/raw/
+*.npy
+*.npz
+*.pkl
+
+# LaTeX build artifacts (the final PDF is committed explicitly)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tool config
+.claude/
