@@ -11,23 +11,25 @@ Page budget (solo, 10-12 pages): Intro 1.5, Background 2.5, Problem 0.5, Methods
 ## Day 0 - Thu Dec 10 (tonight): setup
 - [x] Repo scaffold, README, `.gitignore`, paper skeleton, bibliography
 - [x] LaTeX toolchain installed; skeleton compiles
-- [ ] GitHub repo created and pushed
+- [x] GitHub repo created and pushed
 - [x] Design decisions settled (rules, agents, state, betting, grid, metrics)
 
 ## Day 1 - Fri Dec 11: simulator engine (`day1-engine`)
-- [ ] `Shoe`: n-deck persistent shoe (n=0 means infinite), 75% penetration reshuffle, seeded RNG
-- [ ] `Hand`: totals, soft/usable ace, blackjack, bust, pair detection
-- [ ] `Table`: 1-7 seats, dealer S17, 3:2 BJ, double any two, DAS, split to 4 hands, split aces one card
-- [ ] Per-hand settlement scaled by bet; Hi-Lo running count and true count (half-deck estimate) exposed
-- [ ] Gym-like `reset()/step()` for the agent seat; other seats driven by a policy callback
-- [ ] Unit tests: hand totals, payouts, split/double edge cases, shoe reshuffle, count
+Built on top of the open-source py21 engine, with corrections in `src/blackjack/table.py`.
+- [x] House rules (S17, 3:2, DAS, split to 4 hands, one card on split aces) and payout tests
+- [x] Fix: a natural tied a dealer who drew to 21
+- [x] Fix: ace + ten after a split was treated as a natural, so the dealer did not draw
+- [ ] Betting sees only the count from before the round is dealt
+- [ ] Shuffle the discards when the shoe runs out mid-round
+- [ ] Infinite deck; decks remaining visible to agents
+- [ ] Speed test with several CPU cores
 - **Paper:** Problem Statement draft (rules, observation, objective)
 
 ## Day 2 - Sat Dec 12: baselines + validation (`day2-baselines`)
-- [ ] Basic strategy chart (hard / soft / pairs) for S17 DAS
+- [ ] Basic strategy chart (hard / soft / pairs) for S17 DAS (py21 ships the H17 chart)
 - [ ] Random agent; Hi-Lo agent = basic + Illustrious 18 (no insurance)
 - [ ] Betting rules: flat, Martingale ($25 base, $1,000 cap, reset rule), Hi-Lo spread (1-8 units)
-- [ ] **Validation:** basic-strategy house edge at 6D within published range; cross-check vs py21 and Gymnasium (infinite deck, hit/stand)
+- [ ] **Validation:** basic-strategy house edge at 6D within published range; cross-check vs Gymnasium (infinite deck, hit/stand)
 - [ ] Throughput benchmark (hands/sec) to size the experiment budget
 - **Paper:** Methods - simulator section + "simulators surveyed" paragraph (answers Writing 3 feedback)
 
@@ -68,7 +70,7 @@ Page budget (solo, 10-12 pages): Intro 1.5, Background 2.5, Problem 0.5, Methods
 - [ ] Explicit sections (not one long essay)
 - [ ] Author name on the paper
 - [ ] Every `\cite{}` placed in the sentence it supports; no orphaned citations
-- [ ] No "I" statements; objective voice; no conjunctions to start sentences
+- [ ] No "I" statements; objective voice; no contractions
 - [ ] 10-12 pages
 - [ ] Generative AI disclosure included
 - [ ] Repo link in paper/submission; repo public and pushed
