@@ -23,15 +23,14 @@ Built on top of the open-source py21 engine, with corrections in `src/blackjack/
 - [x] Fix: the Hi-Lo count ignored aces
 - [x] Shuffle the discards when the shoe runs out mid-round
 - [x] Infinite deck; decks remaining visible to agents
-- [ ] Speed test with several CPU cores
-- **Paper:** Problem Statement draft (rules, observation, objective)
+- [x] Speed test on 10 processes, 6 decks: 185k / 63k / 37k rounds per second with 1 / 4 / 7 players
 
 ## Day 2 - Sat Dec 12: baselines + validation (`day2-baselines`)
 - [ ] Basic strategy chart (hard / soft / pairs) for S17 DAS (py21 ships the H17 chart)
 - [ ] Random agent; Hi-Lo agent = basic + Illustrious 18 (no insurance)
 - [ ] Betting rules: flat, Martingale ($25 base, $1,000 cap, reset rule), Hi-Lo spread (1-8 units)
 - [ ] **Validation:** basic-strategy house edge at 6D within published range; cross-check vs Gymnasium (infinite deck, hit/stand)
-- [ ] Throughput benchmark (hands/sec) to size the experiment budget
+- **Paper:** Problem Statement draft, moved from Day 1 (rules, observation, objective)
 - **Paper:** Methods - simulator section + "simulators surveyed" paragraph (answers Writing 3 feedback)
 
 ## Day 3 - Sun Dec 13: Monte Carlo learner (`day3-mc-learner`)
