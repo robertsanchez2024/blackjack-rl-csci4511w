@@ -20,7 +20,8 @@ Built on top of the open-source py21 engine, with corrections in `src/blackjack/
 - [x] Fix: a natural tied a dealer who drew to 21
 - [x] Fix: ace + ten after a split was treated as a natural, so the dealer did not draw
 - [x] Betting sees only the count from before the round is dealt
-- [ ] Shuffle the discards when the shoe runs out mid-round
+- [x] Fix: the Hi-Lo count ignored aces
+- [x] Shuffle the discards when the shoe runs out mid-round
 - [ ] Infinite deck; decks remaining visible to agents
 - [ ] Speed test with several CPU cores
 - **Paper:** Problem Statement draft (rules, observation, objective)
