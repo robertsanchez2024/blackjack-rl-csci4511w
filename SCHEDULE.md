@@ -43,8 +43,8 @@ Built on top of the open-source py21 engine, with corrections in `src/blackjack/
 
 ## Day 4 - Mon Dec 14: experiments (`day4-experiments`)
 - [ ] Experiment runner from configs (seeded, common random numbers across agents)
-- [ ] EV runs: 4 agents x 3 betting rules x 15 table setups, ~1M hands each
-- [ ] Bankroll runs: 1,000 sessions x 5,000 hands, $10,000 start -> P(profit), P(ruin)
+- [ ] Main runs: 4 agents x 3 betting rules x 15 table setups, 400 sessions each of up to 5,000 rounds from $10,000. The same rounds give both the average result (EV) and the bankroll results, P(profit) and P(ruin)
+- [ ] Once the results look right: add 600 more sessions per setup overnight (1,000 total)
 - [ ] Side experiment: first vs third base, 6D / 7 players
 - [ ] Results to `results/*.csv`; plotting scripts to `figures/`
 - **Paper:** Experimental Design section
