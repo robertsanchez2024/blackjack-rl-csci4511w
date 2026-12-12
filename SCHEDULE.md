@@ -11,24 +11,26 @@ Page budget (solo, 10-12 pages): Intro 1.5, Background 2.5, Problem 0.5, Methods
 ## Day 0 - Thu Dec 10 (tonight): setup
 - [x] Repo scaffold, README, `.gitignore`, paper skeleton, bibliography
 - [x] LaTeX toolchain installed; skeleton compiles
-- [ ] GitHub repo created and pushed
+- [x] GitHub repo created and pushed
 - [x] Design decisions settled (rules, agents, state, betting, grid, metrics)
 
 ## Day 1 - Fri Dec 11: simulator engine (`day1-engine`)
-- [ ] `Shoe`: n-deck persistent shoe (n=0 means infinite), 75% penetration reshuffle, seeded RNG
-- [ ] `Hand`: totals, soft/usable ace, blackjack, bust, pair detection
-- [ ] `Table`: 1-7 seats, dealer S17, 3:2 BJ, double any two, DAS, split to 4 hands, split aces one card
-- [ ] Per-hand settlement scaled by bet; Hi-Lo running count and true count (half-deck estimate) exposed
-- [ ] Gym-like `reset()/step()` for the agent seat; other seats driven by a policy callback
-- [ ] Unit tests: hand totals, payouts, split/double edge cases, shoe reshuffle, count
-- **Paper:** Problem Statement draft (rules, observation, objective)
+Built on top of the open-source py21 engine, with corrections in `src/blackjack/table.py`.
+- [x] House rules (S17, 3:2, DAS, split to 4 hands, one card on split aces) and payout tests
+- [x] Fix: a natural tied a dealer who drew to 21
+- [x] Fix: ace + ten after a split was treated as a natural, so the dealer did not draw
+- [x] Betting sees only the count from before the round is dealt
+- [x] Fix: the Hi-Lo count ignored aces
+- [x] Shuffle the discards when the shoe runs out mid-round
+- [x] Infinite deck; decks remaining visible to agents
+- [x] Speed test on 10 processes, 6 decks: 185k / 63k / 37k rounds per second with 1 / 4 / 7 players
 
 ## Day 2 - Sat Dec 12: baselines + validation (`day2-baselines`)
-- [ ] Basic strategy chart (hard / soft / pairs) for S17 DAS
+- [ ] Basic strategy chart (hard / soft / pairs) for S17 DAS (py21 ships the H17 chart)
 - [ ] Random agent; Hi-Lo agent = basic + Illustrious 18 (no insurance)
 - [ ] Betting rules: flat, Martingale ($25 base, $1,000 cap, reset rule), Hi-Lo spread (1-8 units)
-- [ ] **Validation:** basic-strategy house edge at 6D within published range; cross-check vs py21 and Gymnasium (infinite deck, hit/stand)
-- [ ] Throughput benchmark (hands/sec) to size the experiment budget
+- [ ] **Validation:** basic-strategy house edge at 6D within published range; cross-check vs Gymnasium (infinite deck, hit/stand)
+- **Paper:** Problem Statement draft, moved from Day 1 (rules, observation, objective)
 - **Paper:** Methods - simulator section + "simulators surveyed" paragraph (answers Writing 3 feedback)
 
 ## Day 3 - Sun Dec 13: Monte Carlo learner (`day3-mc-learner`)
@@ -41,8 +43,8 @@ Page budget (solo, 10-12 pages): Intro 1.5, Background 2.5, Problem 0.5, Methods
 
 ## Day 4 - Mon Dec 14: experiments (`day4-experiments`)
 - [ ] Experiment runner from configs (seeded, common random numbers across agents)
-- [ ] EV runs: 4 agents x 3 betting rules x 15 table setups, ~1M hands each
-- [ ] Bankroll runs: 1,000 sessions x 5,000 hands, $10,000 start -> P(profit), P(ruin)
+- [ ] Main runs: 4 agents x 3 betting rules x 15 table setups, 400 sessions each of up to 5,000 rounds from $10,000. The same rounds give both the average result (EV) and the bankroll results, P(profit) and P(ruin)
+- [ ] Once the results look right: add 600 more sessions per setup overnight (1,000 total)
 - [ ] Side experiment: first vs third base, 6D / 7 players
 - [ ] Results to `results/*.csv`; plotting scripts to `figures/`
 - **Paper:** Experimental Design section
@@ -68,7 +70,7 @@ Page budget (solo, 10-12 pages): Intro 1.5, Background 2.5, Problem 0.5, Methods
 - [ ] Explicit sections (not one long essay)
 - [ ] Author name on the paper
 - [ ] Every `\cite{}` placed in the sentence it supports; no orphaned citations
-- [ ] No "I" statements; objective voice; no conjunctions to start sentences
+- [ ] No "I" statements; objective voice; no contractions
 - [ ] 10-12 pages
 - [ ] Generative AI disclosure included
 - [ ] Repo link in paper/submission; repo public and pushed
