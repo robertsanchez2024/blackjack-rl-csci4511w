@@ -19,7 +19,7 @@ Built on top of the open-source py21 engine, with corrections in `src/blackjack/
 - [x] House rules (S17, 3:2, DAS, split to 4 hands, one card on split aces) and payout tests
 - [x] Fix: a natural tied a dealer who drew to 21
 - [x] Fix: ace + ten after a split was treated as a natural, so the dealer did not draw
-- [ ] Betting sees only the count from before the round is dealt
+- [x] Betting sees only the count from before the round is dealt
 - [ ] Shuffle the discards when the shoe runs out mid-round
 - [ ] Infinite deck; decks remaining visible to agents
 - [ ] Speed test with several CPU cores
